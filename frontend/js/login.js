@@ -1,5 +1,9 @@
 // تسجيل الدخول: التحقق يتم على الخادم (لا توجد أي حسابات أو أدوار تُحدَّد من المتصفح)
 (function () {
+  I18N.apply();
+const lb = document.getElementById('langBtn');
+lb.textContent = I18N.lang === 'ar' ? 'EN' : 'عربي';
+lb.addEventListener('click', () => I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'));
   if (API.hasToken()) { API.get('/api/auth/me').then(() => (location.href = 'dashboard.html')).catch(() => API.clear()); }
   const form = document.getElementById('loginForm'), err = document.getElementById('loginError'), btn = document.getElementById('loginBtn');
   document.getElementById('togglePassword').addEventListener('click', () => {

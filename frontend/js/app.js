@@ -26,6 +26,7 @@ const App = (() => {
 
   /** page: {key, title, roles?}; main(content, ctx) */
   async function init(page, main) {
+    I18N.apply();
     if (!API.hasToken()) { location.href = 'login.html'; return; }
     let user, meta;
     try { user = await API.get('/api/auth/me'); meta = await API.get('/api/meta'); }
@@ -50,12 +51,13 @@ const App = (() => {
       <main class="main-content">
         <header class="topbar">
           <div class="topbar-left"><h1 class="page-title">${F.esc(page.title)}</h1><nav class="breadcrumb"><a href="dashboard.html">الرئيسية</a><i class="fas fa-chevron-left"></i><span>${F.esc(page.title)}</span></nav></div>
-          <div class="topbar-right"><button class="btn btn-outline btn-sm" id="menuToggle" style="display:none"><i class="fas fa-bars"></i></button>
+          <div class="topbar-right"><button class="btn btn-outline btn-sm" id="langBtn" title="Language">${I18N.lang === 'ar' ? 'EN' : 'عربي'}</button><button class="btn btn-outline btn-sm" id="menuToggle" style="display:none"><i class="fas fa-bars"></i></button>
             <div class="date-time"><i class="fas fa-calendar-alt"></i><span>${F.esc(meta.settings.company_name || '')} — ${new Date().toLocaleDateString('ar-AE-u-nu-latn-ca-gregory', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span></div></div>
         </header>
         <div class="content-wrapper" id="content"></div>
       </main>`;
     document.title = `${page.title} — ${meta.settings.company_name || 'CarDealer ERP'}`;
+    document.getElementById('langBtn').addEventListener('click', () => I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'));
     document.getElementById('logoutBtn').addEventListener('click', async () => { try { await API.post('/api/auth/logout'); } catch (_) {} API.clear(); location.href = 'login.html'; });
     const tg = document.getElementById('menuToggle');
     if (window.innerWidth <= 992) tg.style.display = '';

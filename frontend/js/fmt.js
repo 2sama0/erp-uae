@@ -1,11 +1,23 @@
 // js/fmt.js — التنسيق والتحقق (بصيغة دولة الإمارات: درهم AED، تاريخ ميلادي، هاتف +971)
 'use strict';
 const F = (() => {
-  const LOCALE = 'ar-AE-u-nu-latn-ca-gregory';
+  const LOCALE = (I18N && I18N.lang === 'en') ? 'en-AE-u-nu-latn-ca-gregory' : 'ar-AE-u-nu-latn-ca-gregory';
   const moneyFmt = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: 'AED', minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const numFmt = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 2 });
 
-  const labels = {
+  const en = I18N.lang === 'en';
+  const labels = en ? {
+    payMethod: { cash: 'Cash', bank_transfer: 'Bank transfer', cheque: 'Cheque', card: 'Card', financing: 'Bank financing' },
+    saleStatus: { unpaid: ['Unpaid', 'red'], partial: ['Partially paid', 'orange'], paid: ['Paid', 'green'], cancelled: ['Cancelled', 'gray'] },
+    poStatus: { ordered: ['Ordered (not received)', 'blue'], received: ['Received', 'green'], cancelled: ['Cancelled', 'gray'] },
+    productType: { car: 'Vehicle', accessory: 'Accessory', part: 'Spare part' },
+    condition: { new: 'New', used: 'Used' },
+    moveType: { purchase: 'Purchase (in)', sale: 'Sale (out)', sale_cancel: 'Sale cancellation', transfer: 'Warehouse transfer', adjustment: 'Stock adjustment', purchase_cancel: 'Purchase cancellation' },
+    payType: { receipt: 'Receipt', disbursement: 'Payment', expense: 'Expense' },
+    role: { admin: 'Administrator', sales: 'Sales', purchasing: 'Purchasing', accountant: 'Accountant', warehouse: 'Warehouse' },
+    custType: { individual: 'Individual', company: 'Company' },
+    accType: { asset: 'Assets', liability: 'Liabilities', equity: 'Equity', revenue: 'Revenue', expense: 'Expenses' },
+  } : {
     payMethod: { cash: 'نقداً', bank_transfer: 'تحويل بنكي', cheque: 'شيك', card: 'بطاقة', financing: 'تمويل بنكي' },
     saleStatus: { unpaid: ['غير مدفوعة', 'red'], partial: ['مدفوعة جزئياً', 'orange'], paid: ['مدفوعة', 'green'], cancelled: ['ملغاة', 'gray'] },
     poStatus: { ordered: ['مطلوب (لم يُستلم)', 'blue'], received: ['مستلم', 'green'], cancelled: ['ملغي', 'gray'] },

@@ -56,7 +56,7 @@ const App = (() => {
         </header>
         <div class="content-wrapper" id="content"></div>
       </main>`;
-    document.title = `${page.title} — ${meta.settings.company_name || 'CarDealer ERP'}`;
+    document.title = `${I18N.translateText(page.title)} — ${meta.settings.company_name || 'CarDealer ERP'}`;
     document.getElementById('langBtn').addEventListener('click', () => I18N.setLang(I18N.lang === 'ar' ? 'en' : 'ar'));
     document.getElementById('logoutBtn').addEventListener('click', async () => { try { await API.post('/api/auth/logout'); } catch (_) {} API.clear(); location.href = 'login.html'; });
     const tg = document.getElementById('menuToggle');

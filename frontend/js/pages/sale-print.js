@@ -1,4 +1,5 @@
 // فاتورة ضريبية للطباعة (تتضمن الرقم الضريبي للمنشأة والعميل وتفصيل الضريبة بالدرهم)
+I18N.apply();
 (async function () {
   document.getElementById('print').addEventListener('click', () => window.print());
   if (!API.hasToken()) { location.href = 'login.html'; return; }
